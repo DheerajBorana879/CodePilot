@@ -7,8 +7,7 @@ import type { NavItem } from "@/types/navigation";
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
-  // Temporary placeholder until the Features section or route is implemented.
-  { label: "Features", href: "#features-placeholder", badge: "Soon" },
+  { label: "Features", href: "/#features" },
 ];
 
 interface PlaceholderAction {

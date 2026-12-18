@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/Button";
 interface HeroAction {
   label: string;
   variant: "primary" | "outline";
-  title: string;
+  href?: string;
+  title?: string;
 }
 
 const HERO_ACTIONS: HeroAction[] = [
@@ -15,8 +16,7 @@ const HERO_ACTIONS: HeroAction[] = [
   {
     label: "Explore Features",
     variant: "outline",
-    title:
-      "Explore Features is a temporary placeholder until the Features section or route is implemented",
+    href: "/#features",
   },
 ];
 
@@ -75,9 +75,23 @@ export function Hero() {
             season.
           </p>
 
-          {/* Placeholder actions until onboarding and features destinations exist */}
+          {/* Get Started remains a placeholder until onboarding exists; Explore Features jumps to #features */}
           <div className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
             {HERO_ACTIONS.map((action) => {
+              if (action.href) {
+                return (
+                  <Button
+                    key={action.label}
+                    href={action.href}
+                    variant={action.variant}
+                    size="lg"
+                    className="w-full sm:w-auto"
+                  >
+                    {action.label}
+                  </Button>
+                );
+              }
+
               const isPrimary = action.variant === "primary";
 
               return (

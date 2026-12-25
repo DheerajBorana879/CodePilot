@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export interface PlatformShellProps {
-  /** Optional sidebar slot for platform navigation (to be added in Feature 2). */
+  /** Optional sidebar slot for platform navigation. */
   sidebar?: ReactNode;
   /** Optional top header bar slot rendered above the main page content. */
   header?: ReactNode;
@@ -13,8 +13,8 @@ export interface PlatformShellProps {
 
 /**
  * Reusable application shell for all CodePilot workspace routes.
- * Provides dedicated slots for a sidebar, top header, and main page content
- * while preventing horizontal overflow on smaller viewports.
+ * Uses `overflow-x-clip` instead of `overflow-x-hidden` so sticky desktop
+ * sidebars and headers work without creating a blocking scroll ancestor.
  */
 export function PlatformShell({
   sidebar,
@@ -23,7 +23,7 @@ export function PlatformShell({
   className,
 }: PlatformShellProps) {
   const containerClasses = [
-    "flex min-h-screen w-full overflow-x-hidden bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50",
+    "flex min-h-screen w-full overflow-x-clip bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50",
     className,
   ]
     .filter(Boolean)
@@ -32,7 +32,7 @@ export function PlatformShell({
   return (
     <div className={containerClasses}>
       {sidebar ? (
-        <aside className="hidden w-64 shrink-0 border-r border-zinc-200 bg-white lg:block dark:border-zinc-800 dark:bg-zinc-950">
+        <aside className="hidden w-64 shrink-0 border-r border-zinc-200 bg-white lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto dark:border-zinc-800 dark:bg-zinc-950">
           {sidebar}
         </aside>
       ) : null}

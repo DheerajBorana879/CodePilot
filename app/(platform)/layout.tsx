@@ -1,22 +1,47 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { MobileSidebar } from "@/components/layout/MobileSidebar";
 import { PlatformShell } from "@/components/layout/PlatformShell";
+import { Sidebar } from "@/components/layout/Sidebar";
 
 interface PlatformLayoutProps {
   children: ReactNode;
 }
 
+function SidebarFallback() {
+  return (
+    <div aria-hidden="true" className="flex h-full flex-col gap-6 px-4 py-5">
+      <div className="h-8 w-32 rounded-md bg-zinc-100 dark:bg-zinc-900" />
+      <div className="flex flex-col gap-2">
+        <div className="h-9 rounded-lg bg-zinc-100 dark:bg-zinc-900" />
+        <div className="h-9 rounded-lg bg-zinc-100/70 dark:bg-zinc-900/70" />
+        <div className="h-9 rounded-lg bg-zinc-100/70 dark:bg-zinc-900/70" />
+        <div className="h-9 rounded-lg bg-zinc-100/70 dark:bg-zinc-900/70" />
+        <div className="h-9 rounded-lg bg-zinc-100/70 dark:bg-zinc-900/70" />
+        <div className="h-9 rounded-lg bg-zinc-100/70 dark:bg-zinc-900/70" />
+      </div>
+    </div>
+  );
+}
+
 /**
  * Nested layout for all routes inside the `(platform)` route group.
- * Keeps the Root Layout mounted while giving workspace pages a shared shell.
+ * Remains a Server Component while delegating route-aware active styling
+ * and mobile drawer interactivity to focused Client Components wrapped in Suspense.
  */
 export default function PlatformLayout({ children }: PlatformLayoutProps) {
-  const minimalHeader = (
+  const workspaceHeader = (
     <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
+        <Suspense
+          fallback={<div className="h-9 w-9 lg:hidden" aria-hidden="true" />}
+        >
+          <MobileSidebar />
+        </Suspense>
+
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 rounded-md text-base font-semibold tracking-tight text-zinc-900 transition-colors hover:text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 dark:text-zinc-50 dark:hover:text-zinc-300 dark:focus-visible:ring-zinc-100"
+          className="inline-flex items-center gap-2.5 rounded-md text-base font-semibold tracking-tight text-zinc-900 transition-colors hover:text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 lg:hidden dark:text-zinc-50 dark:hover:text-zinc-300 dark:focus-visible:ring-zinc-100"
         >
           <span
             aria-hidden="true"
@@ -29,7 +54,7 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
 
         <span
           aria-hidden="true"
-          className="text-zinc-300 dark:text-zinc-700"
+          className="text-zinc-300 lg:hidden dark:text-zinc-700"
         >
           /
         </span>
@@ -48,5 +73,16 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
     </div>
   );
 
-  return <PlatformShell header={minimalHeader}>{children}</PlatformShell>;
+  return (
+    <PlatformShell
+      sidebar={
+        <Suspense fallback={<SidebarFallback />}>
+          <Sidebar />
+        </Suspense>
+      }
+      header={workspaceHeader}
+    >
+      {children}
+    </PlatformShell>
+  );
 }

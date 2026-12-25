@@ -32,3 +32,26 @@ export interface SidebarNavItem {
   icon: SidebarIconName;
   disabled?: boolean;
 }
+
+/**
+ * Single crumb entry rendered in the dashboard header breadcrumb trail.
+ */
+export interface BreadcrumbItem {
+  /** Visible breadcrumb label (for example, "Workspace" or "Dashboard"). */
+  label: string;
+  /** Optional route destination. Omit for the active or non-navigable crumb. */
+  href?: string;
+}
+
+/**
+ * Display-only placeholder user metadata shown in the header profile menu.
+ * Replace with authenticated session data once authentication is implemented.
+ */
+export interface HeaderUserDisplay {
+  /** Display label shown in the profile menu header (for example, "Guest"). */
+  name: string;
+  /** Secondary status line (for example, "Authentication coming soon"). */
+  subtitle?: string;
+  /** Optional short initials (1–2 chars) rendered instead of the default user icon. */
+  initials?: string;
+}
